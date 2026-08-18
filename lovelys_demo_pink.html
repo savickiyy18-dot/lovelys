@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LOVELYS — Demo</title>
+<style>
+:root{
+  --bg:#080709;--panel:#111014;--panel2:#17141a;--line:#342633;
+  --gold:#ffd6e6;--muted:#bda9b4;--pink:#f05f9a;--pink2:#a72f68;
+  --text:#fff1f6;--radius:18px;
+}
+*{box-sizing:border-box} body{margin:0;background:#020203;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit} button{cursor:pointer}
+.app{width:min(430px,100vw);min-height:100vh;margin:auto;background:
+ radial-gradient(circle at 20% 0%,rgba(235,61,133,.25),transparent 30%),
+ radial-gradient(circle at 100% 20%,rgba(178,42,112,.18),transparent 30%),var(--bg);
+ position:relative;overflow:hidden}
+.screen{display:none;padding:18px 16px 92px;min-height:100vh}.screen.active{display:block}
+.header{display:flex;align-items:center;justify-content:space-between;margin:4px 0 22px}
+.logo{font-family:Georgia,serif;font-size:27px;letter-spacing:4px;color:var(--gold)}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;margin:0;color:var(--gold)}
+h2{font-size:22px}.subtitle{color:var(--muted);font-size:13px;margin-top:5px}
+.icon{background:none;border:0;color:var(--gold);font-size:22px}
+.hero{padding:24px 20px;border:1px solid #412c39;border-radius:22px;background:
+linear-gradient(135deg,rgba(106,34,70,.55),rgba(12,10,14,.88)),
+radial-gradient(circle at 90% 10%,#8e4168,transparent 35%);margin-bottom:24px}
+.hero small{color:#d9a7bc}.hero h1{font-size:28px;margin:7px 0}.hero p{color:#c5bac1;line-height:1.5;margin:0}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}
+.section-head span{font-size:12px;color:#f080ad}
+.book-row{display:flex;gap:12px;overflow:auto;padding-bottom:5px}.book-row::-webkit-scrollbar{display:none}
+.book{min-width:112px;max-width:112px}.cover{height:160px;border-radius:10px;border:1px solid #4a3541;position:relative;overflow:hidden;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 10px 25px #0008}
+.cover:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 20%,rgba(220,110,155,.5),transparent 30%),linear-gradient(145deg,#171016,#4d1b37)}
+.cover.alt:before{background:radial-gradient(circle at 20% 20%,rgba(214,175,105,.4),transparent 28%),linear-gradient(145deg,#101114,#38202b)}
+.cover.purple:before{background:radial-gradient(circle at 80% 70%,rgba(153,74,181,.5),transparent 35%),linear-gradient(145deg,#120d17,#3e193f)}
+.cover>*{position:relative;z-index:1}.cover-title{font-family:Georgia,serif;font-size:16px;color:#f2dfc1;line-height:1.05}.cover-author{font-size:8px;color:#c8aebb;margin-top:6px}.rating{font-size:11px;color:#ffb5d2;margin-top:7px}
+.card{background:linear-gradient(145deg,#151218,#0f0d11);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.progress{height:4px;background:#3b3038;border-radius:10px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#a73e69,#e18bab);width:57%}
+.continue{display:flex;gap:14px;align-items:center}.mini-cover{width:58px;height:78px;border-radius:7px;flex:none;background:linear-gradient(145deg,#25131e,#6d2d4e);display:flex;align-items:end;padding:5px;font:10px Georgia;color:#f3dfc5}
+.meta{color:var(--muted);font-size:12px}.search{display:flex;gap:8px;margin-bottom:12px}.search input{flex:1;background:#121015;border:1px solid #3a2d37;color:#fff;border-radius:12px;padding:12px 14px;outline:none}.filter{background:#151117;border:1px solid #49333f;color:#d8c8ce;border-radius:12px;padding:0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.grid .book{min-width:0;max-width:none}.grid .cover{height:220px}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.tag{border:1px solid #8f3d67;color:#f29aba;border-radius:20px;padding:6px 9px;font-size:11px;background:#1b1018}
+.detail-cover{width:170px;height:245px;margin:0 auto 18px;border-radius:12px}.detail{text-align:center}.detail h1{font-size:29px}.actions{display:flex;gap:9px;margin:18px 0}.primary,.secondary{flex:1;padding:13px;border-radius:12px;border:1px solid #7a3e58}.primary{background:linear-gradient(100deg,#d52d72,#ff78ab);color:#fff}.secondary{background:#151117;color:#e9dce1}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}.info div{background:#121015;border-radius:10px;padding:10px}.info b{display:block;color:#d9c3ca;font-size:12px;font-weight:500}.info span{font-size:11px;color:#9f959c}
+.reader{padding:0 20px 120px}.reader .top{display:flex;justify-content:space-between;align-items:center;padding:14px 0 20px}.chapter{text-align:center;font-size:12px;color:#a99da4}.reader h1{font-size:25px;text-align:center;margin:12px 0 35px}.text{font-family:Georgia,serif;font-size:19px;line-height:1.85;color:#eee1e5}.text p{margin:0 0 22px}.quote{font-style:italic;color:#dfb6c8;border-left:2px solid #a84a70;padding-left:16px}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100vw);height:72px;background:rgba(12,10,13,.94);backdrop-filter:blur(15px);border-top:1px solid #30242d;display:flex;justify-content:space-around;z-index:20;padding-top:8px}
+.nav{border:0;background:none;color:#81767e;font-size:10px}.nav b{display:block;font-size:21px;font-weight:400;margin-bottom:3px}.nav.active{color:#d66f96}
+.profile{display:flex;align-items:center;gap:14px}.avatar{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 60% 30%,#d58aa7,#391a2d 55%,#110d11);border:1px solid #6a3d52}.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:18px 0}.stat div{text-align:center;background:#121015;padding:12px 5px;border-radius:11px}.stat b{display:block;color:#e7d1aa}.stat span{font-size:10px;color:#928990}
+.menu{margin-top:12px}.menu button{width:100%;display:flex;justify-content:space-between;padding:15px;border:0;border-bottom:1px solid #28212a;background:none;color:#ddd0d6;text-align:left}
+.lock{min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.lock .big{font-size:60px;margin-bottom:12px}.premium{background:linear-gradient(145deg,#28131f,#120d12);border:1px solid #a94370;border-radius:20px;padding:24px}.premium li{margin:12px 0;color:#d8cbd1}.premium button{width:100%;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<section id="home" class="screen active">
+ <div class="header"><div class="logo">LOVELYS</div><button class="icon">♧</button></div>
+ <div class="hero"><div style="color:#ff76aa;font-size:12px;letter-spacing:3px;margin-bottom:8px">✦ LOVELYS ✦</div><small>Добро пожаловать</small><h1>В мир историй<br>и любви</h1><p>Твои книги. Твои эмоции. Твоя история.</p></div>
+ <div class="section-head"><h2>Продолжить чтение</h2><span>Все ›</span></div>
+ <div class="card continue" onclick="show('reader')"><div class="mini-cover">Lorenzo’s<br>Claim</div><div style="flex:1"><b>Lorenzo’s Claim</b><div class="meta">Глава 3 · 57%</div><div class="progress" style="margin-top:12px"><i></i></div></div></div>
+ <div class="section-head"><h2>Новые переводы</h2><span>Все ›</span></div>
+ <div class="book-row" id="newBooks"></div>
+ <div class="section-head"><h2>Популярное</h2><span>Все ›</span></div>
+ <div class="book-row" id="popularBooks"></div>
+</section>
+
+<section id="catalog" class="screen">
+ <div class="header"><h2>Каталог</h2><button class="icon">☷</button></div>
+ <div class="search"><input id="search" placeholder="Поиск книг, авторов, жанров…" oninput="filterBooks()"><button class="filter">☰</button></div>
+ <div class="tags"><span class="tag">Все</span><span class="tag">Dark Romance</span><span class="tag">Mafia Romance</span><span class="tag">Contemporary</span></div>
+ <div class="grid" id="catalogGrid"></div>
+</section>
+
+<section id="favorites" class="screen">
+ <div class="header"><h2>Избранное</h2></div>
+ <div class="grid" id="favGrid"></div>
+</section>
+
+<section id="profile" class="screen">
+ <div class="header"><h2>Профиль</h2><button class="icon" onclick="show('settings')">⚙</button></div>
+ <div class="card profile"><div class="avatar"></div><div><h2 style="font-size:20px">Алина</h2><div class="meta">@linalovelys</div></div></div>
+ <div class="stat"><div><b>47</b><span>Книг</span></div><div><b>126</b><span>Часов чтения</span></div><div><b>89</b><span>Дней с нами</span></div></div>
+ <div class="card menu">
+  <button>История чтения <span>›</span></button><button>Мои заметки <span>8 ›</span></button><button>Уведомления <span>›</span></button><button onclick="show('premium')">Подписка <span style="color:#ff73a8">Premium ›</span></button>
+ </div>
+</section>
+
+<section id="book" class="screen">
+ <div class="header"><button class="icon" onclick="show('catalog')">‹</button><div></div><button class="icon">♡</button></div>
+ <div class="detail">
+  <div class="cover detail-cover"><div class="cover-title">Lorenzo’s<br>Claim</div><div class="cover-author">Samantha Jayne</div></div>
+  <h1>Lorenzo’s Claim</h1><div class="meta">Samantha Jayne · ⭐ 4.8 · 2.4K оценок</div>
+  <div class="tags"><span class="tag">Mafia Romance</span><span class="tag">Dark Romance</span><span class="tag">18+</span></div>
+  <p class="meta" style="font-size:14px;line-height:1.6;text-align:left">Лоренцо Риччи привык получать всё, что хочет. Но она — не то, что можно просто заполучить. Она — его искушение. Его одержимость. Его навсегда.</p>
+ </div>
+ <div class="info"><div><b>Перевод</b><span>LOVELYS</span></div><div><b>Статус</b><span>В процессе</span></div><div><b>Глав</b><span>28</span></div><div><b>Обновление</b><span>Каждую неделю</span></div></div>
+ <div class="actions"><button class="primary" onclick="show('reader')">♡ Читать</button><button class="secondary" style="max-width:55px">☆</button></div>
+ <div class="section-head"><h2>Главы</h2><span>Все главы ›</span></div>
+ <div class="card menu"><button>Глава 1 <span>Бесплатно ✓</span></button><button>Глава 2 <span>Бесплатно ✓</span></button><button onclick="show('lock')">Глава 3 <span>🔒</span></button><button onclick="show('lock')">Глава 4 <span>🔒</span></button></div>
+</section>
+
+<section id="reader" class="screen reader">
+ <div class="top"><button class="icon" onclick="show('book')">‹</button><div class="chapter">Lorenzo’s Claim<br>Глава 3</div><button class="icon">☾</button></div>
+ <h1>Глава 3</h1>
+ <div class="text">
+  <p>— Ты моя, Изабелла.</p>
+  <p>Его голос был низким, хриплым, словно он произносил приговор.</p>
+  <p>Я сглотнула, пытаясь унять дрожь, но его близость обжигала кожу, лишая меня разума.</p>
+  <p>— Никогда не забывай об этом.</p>
+  <p>Он наклонился ближе, и я почувствовала его дыхание на своей шее.</p>
+  <p class="quote">— Никто не посмеет даже посмотреть на тебя, кроме меня.</p>
+ </div>
+ <div class="progress" style="margin-top:35px"><i style="width:57%"></i></div><div class="meta" style="display:flex;justify-content:space-between;margin-top:9px"><span>Стр. 24 из 42</span><span>57%</span></div>
+ <div class="actions"><button class="secondary">‹ Пред. глава</button><button class="secondary">След. глава ›</button></div>
+</section>
+
+<section id="settings" class="screen">
+ <div class="header"><button class="icon" onclick="show('profile')">‹</button><h2>Настройки</h2><div></div></div>
+ <div class="card menu"><button>Тёмная тема <span style="color:#ff73a8">●</span></button><button>Размер шрифта <span>A− &nbsp; 16 &nbsp; A+</span></button><button>Шрифт <span>Playfair ›</span></button><button>Язык <span>Русский ›</span></button><button>Уведомления <span>Вкл ›</span></button></div>
+</section>
+
+<section id="lock" class="screen">
+ <div class="lock"><div class="big">♙</div><h1 style="font-size:27px">Глава заблокирована</h1><p class="meta" style="max-width:290px;line-height:1.6">Эта глава станет доступна через 2 дня<br><br>или откройте её сейчас</p><button class="primary" style="width:100%;max-width:300px" onclick="show('premium')">Открыть сейчас · 49 💎</button><p class="meta">У вас 120 💎</p></div>
+</section>
+
+<section id="premium" class="screen">
+ <div class="header"><button class="icon" onclick="show('profile')">‹</button><h2>LOVELYS Premium</h2><div></div></div>
+ <div class="premium"><h1 style="font-size:30px">Больше историй.<br>Больше эмоций.</h1><ul><li>Доступ ко всем переводам</li><li>Ранний доступ к новым главам</li><li>Эксклюзивные бонусные главы</li><li>Без рекламы</li><li>Скачивание глав</li></ul><button class="primary">1 месяц · 299 💎</button><button class="secondary">3 месяца · 699 💎</button><button class="secondary">12 месяцев · 1999 💎</button></div>
+</section>
+
+<nav class="bottom">
+ <button class="nav active" data-screen="home" onclick="show('home')"><b>⌂</b>Главная</button>
+ <button class="nav" data-screen="catalog" onclick="show('catalog')"><b>▦</b>Каталог</button>
+ <button class="nav" data-screen="favorites" onclick="show('favorites')"><b>♡</b>Избранное</button>
+ <button class="nav" data-screen="profile" onclick="show('profile')"><b>♙</b>Профиль</button>
+</nav>
+</div>
+
+<script>
+const books=[
+ ["Lorenzo’s Claim","Samantha Jayne","alt",4.8],
+ ["Arturo’s Temptation","Samantha Jayne","",4.9],
+ ["His To Unravel","Athena Hawthorne","purple",4.8],
+ ["Twisted Fate","Saffron Brooks","purple",4.7],
+ ["Scandalized","Saffron Brooks","",4.6],
+ ["Carter’s Redemption","Saffron Brooks","alt",4.8],
+ ["Bound By Honor","Cora Reilly","",4.9],
+ ["Ruthless Prince","Sophie Lark","purple",4.7]
+];
+function card(b){
+ return `<div class="book" onclick="show('book')"><div class="cover ${b[2]}"><div class="cover-title">${b[0]}</div><div class="cover-author">${b[1]}</div></div><div style="font-size:12px;margin-top:7px">${b[0]}</div><div class="rating">★ ${b[3]}</div></div>`;
+}
+function fill(){
+ document.querySelector('#newBooks').innerHTML=books.slice(0,4).map(card).join('');
+ document.querySelector('#popularBooks').innerHTML=books.slice(4).map(card).join('');
+ document.querySelector('#catalogGrid').innerHTML=books.map(card).join('');
+ document.querySelector('#favGrid').innerHTML=books.slice(0,4).map(card).join('');
+}
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ const nav=['home','catalog','favorites','profile'].includes(id)?id:null;
+ document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.screen===nav));
+ window.scrollTo(0,0);
+}
+function filterBooks(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelector('#catalogGrid').innerHTML=books.filter(b=>(b[0]+' '+b[1]).toLowerCase().includes(q)).map(card).join('');
+}
+fill();
+</script>
+</body>
+</html>
